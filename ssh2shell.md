@@ -11,7 +11,7 @@
 | Waktu Indonesia Barat | 25 Desember 2026, 07:00 WIB |
 | Status | Unverified Security Disclosure |
 | Prioritas | Preventive Security Assessment |
-| Document Owner | DCloud Security |
+| Document Owner | DTrust |
 
 ---
 
@@ -816,7 +816,7 @@ Assessment dinyatakan selesai setelah seluruh persyaratan berikut terpenuhi:
 
 ---
 
-**Document Owner:** DTrust Security  
+**Document Owner:** DTrust  
 **Document Classification:** Internal  
 **Document Status:** Technical Advisory  
 **Last Updated:** 19 December 2026
