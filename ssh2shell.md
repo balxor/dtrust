@@ -121,7 +121,7 @@ Pemeriksaan tidak boleh hanya mengandalkan pencarian port TCP/22.
 
 Mengidentifikasi seluruh SSH service yang dapat diakses melalui jaringan eksternal maupun internal.
 
-### Step 1 — Infrastructure Inventory
+### Step 1 - Infrastructure Inventory
 
 Lakukan pemeriksaan terhadap:
 
@@ -137,7 +137,7 @@ Lakukan pemeriksaan terhadap:
 
 Gunakan inventory resmi DCloud, virtualization management interface, network controller, dan configuration management system.
 
-### Step 2 — Linux SSH Service Discovery
+### Step 2 - Linux SSH Service Discovery
 
 Jalankan command berikut pada Linux host yang berada dalam cakupan assessment.
 
@@ -186,7 +186,7 @@ uname -r
 sshd -T
 ```
 
-### Step 3 — Network Exposure Assessment
+### Step 3 - Network Exposure Assessment
 
 Periksa konfigurasi:
 
@@ -214,7 +214,7 @@ ip6tables -L -n -v
 
 Pemeriksaan konfigurasi harus dikorelasikan dengan network policy pada platform DCloud.
 
-### Step 4 — Inventory Output
+### Step 4 - Inventory Output
 
 Setiap SSH endpoint harus memiliki informasi berikut:
 
@@ -255,7 +255,7 @@ Apabila tidak ditemukan public SSH endpoint, hasil inventarisasi harus disertai 
 
 Menghilangkan public SSH exposure yang tidak diperlukan dan membatasi administrative connectivity.
 
-### Step 1 — Firewall Policy Review
+### Step 1 - Firewall Policy Review
 
 Identifikasi seluruh inbound rule yang memberikan akses SSH tanpa pembatasan sumber.
 
@@ -281,7 +281,7 @@ Action:      ALLOW
 
 Lakukan pemeriksaan yang sama terhadap non-standard SSH port.
 
-### Step 2 — Apply Network Restrictions
+### Step 2 - Apply Network Restrictions
 
 Untuk endpoint yang tidak memerlukan public SSH access:
 
@@ -313,7 +313,7 @@ Action:
 
 Akses dari sumber lain harus ditolak kecuali terdapat otorisasi khusus.
 
-### Step 3 — Management Network Validation
+### Step 3 - Management Network Validation
 
 Pastikan:
 
@@ -323,7 +323,7 @@ Pastikan:
 - Seluruh management plane access tercatat.
 - Break-glass access available dan telah diuji.
 
-### Step 4 — Change Management
+### Step 4 - Change Management
 
 Sebelum melakukan perubahan network policy:
 
@@ -363,7 +363,7 @@ Mengganti SSH listening port bukan pengganti network access restriction.
 
 Memastikan konfigurasi SSH daemon sesuai dengan security baseline organisasi.
 
-### Step 1 — Configuration Assessment
+### Step 1 - Configuration Assessment
 
 Periksa effective SSH configuration:
 
@@ -372,7 +372,7 @@ sshd -T | egrep \
 'permitrootlogin|passwordauthentication|permitemptypasswords|pubkeyauthentication|allowusers|allowgroups|x11forwarding|allowtcpforwarding|allowagentforwarding|maxauthtries|loglevel'
 ```
 
-### Step 2 — Recommended Security Baseline
+### Step 2 - Recommended Security Baseline
 
 ```text
 PermitRootLogin no
@@ -409,7 +409,7 @@ Persyaratan konfigurasi:
 - Pertahankan administrative session selama perubahan konfigurasi.
 - Uji koneksi SSH baru sebelum menutup sesi yang sedang aktif.
 
-### Step 3 — Configuration Validation
+### Step 3 - Configuration Validation
 
 Validasi konfigurasi:
 
@@ -443,7 +443,7 @@ systemctl status sshd
 
 Jangan menutup sesi administratif yang aktif sebelum koneksi SSH baru berhasil diuji.
 
-### Step 4 — Patch Compliance
+### Step 4 - Patch Compliance
 
 Debian / Ubuntu:
 
@@ -485,7 +485,7 @@ Saat ini belum tersedia patch spesifik untuk klaim SSH2Shell yang dapat direkome
 
 Memastikan SSH-related security events terkumpul, terkorelasi, dan dapat dimonitor melalui SIEM.
 
-### Step 1 — Log Collection
+### Step 1 - Log Collection
 
 Identifikasi log source berikut:
 
@@ -520,7 +520,7 @@ last -ai
 journalctl _COMM=sudo --since "24 hours ago"
 ```
 
-### Step 2 — Required Detection Use Cases
+### Step 2 - Required Detection Use Cases
 
 | ID | Detection Use Case | Detection Logic | Severity |
 |---|---|---|---|
@@ -537,7 +537,7 @@ journalctl _COMM=sudo --since "24 hours ago"
 
 Severity harus disesuaikan dengan criticality aset dan konteks aktivitas.
 
-### Step 3 — Linux Process Monitoring
+### Step 3 - Linux Process Monitoring
 
 Periksa SSH-related process:
 
@@ -580,7 +580,7 @@ Gunakan File Integrity Monitoring (FIM) untuk memonitor perubahan pada:
 
 Pastikan monitoring data memiliki access control yang memadai untuk mencegah modifikasi tanpa otorisasi.
 
-### Step 4 — SIEM Validation
+### Step 4 - SIEM Validation
 
 ```text
 [ ] SSH authentication logs berhasil di-ingest
@@ -689,7 +689,7 @@ Informasi dari media sosial atau anonymous disclosure tidak boleh diperlakukan s
 
 ## 6.2 Response Scenarios
 
-### Scenario A — No Credible Disclosure
+### Scenario A - No Credible Disclosure
 
 Apabila tidak ditemukan advisory resmi atau bukti teknis yang kredibel:
 
@@ -699,7 +699,7 @@ Apabila tidak ditemukan advisory resmi atau bukti teknis yang kredibel:
 4. Evaluasi outstanding hardening activities.
 5. Tutup monitoring task terkait disclosure tersebut.
 
-### Scenario B — Confirmed Vulnerability
+### Scenario B - Confirmed Vulnerability
 
 Apabila terdapat advisory resmi atau bukti teknis yang tervalidasi:
 
